@@ -1,3 +1,10 @@
+6.3.0
+-----
+
+* Add support for Twig 4
+* Fix the `{% imresize %}` Twig tag, which crashed with a `The "leapt_im" extension is not enabled` error
+* Fix Twig 3.9 & 3.12 deprecations in the `{% imresize %}` Twig tag, and support the `use_yield` Twig option
+
 6.2.0
 -----
 

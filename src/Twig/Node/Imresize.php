@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Leapt\ImBundle\Twig\Node;
 
+use Leapt\ImBundle\Twig\Extension\ImExtension;
+use Twig\Attribute\YieldReady;
 use Twig\Compiler;
+use Twig\Node\CaptureNode;
 use Twig\Node\Node;
 
 /**
@@ -13,19 +16,24 @@ use Twig\Node\Node;
  * It looks the HTML width and height attributes, and modifies the src attribute to load a cached image
  * with the proper size
  */
+#[YieldReady]
 class Imresize extends Node
 {
-    public function __construct(Node $body, int $lineno = 0, string $tag = 'imresize')
+    public function __construct(Node $body, int $lineno = 0)
     {
-        parent::__construct(['body' => $body], [], $lineno, $tag);
+        $capture = new CaptureNode($body, $lineno);
+        $capture->setAttribute('raw', true);
+
+        parent::__construct(['body' => $capture], [], $lineno);
     }
 
     public function compile(Compiler $compiler): void
     {
         $compiler
             ->addDebugInfo($this)
-            ->write("ob_start();\n")
+            ->write('$imresizeContent = ')
             ->subcompile($this->getNode('body'))
-            ->write("echo \$this->env->getExtension('leapt_im')->convert(ob_get_clean());\n");
+            ->raw("\n")
+            ->write(\sprintf("yield \$this->env->getExtension('%s')->convert(\$imresizeContent);\n", ImExtension::class));
     }
 }
