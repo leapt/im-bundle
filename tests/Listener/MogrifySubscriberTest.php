@@ -16,6 +16,7 @@ use Leapt\ImBundle\Manager;
 use Leapt\ImBundle\Tests\Listener\Fixtures\Entity\News;
 use Leapt\ImBundle\Tests\Mock\Process;
 use Leapt\ImBundle\Wrapper;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\File\File;
@@ -41,9 +42,9 @@ final class MogrifySubscriberTest extends TestCase
         $this->subscriber = new MogrifySubscriber($imManager);
     }
 
+    #[DoesNotPerformAssertions]
     public function testPrePersist(): void
     {
-        $this->expectNotToPerformAssertions();
         $object = new News();
         $object->setImage(new File($this->copyFile(__DIR__ . '/../fixtures/base-picture.jpg', '/base-picture.jpg')));
         $eventArgs = new PrePersistEventArgs($object, $this->em);
