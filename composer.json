@@ -37,7 +37,7 @@
         "symfony/form": "^7.4 || ^8.0",
         "symfony/framework-bundle": "^7.4 || ^8.0",
         "symfony/process": "^7.4 || ^8.0",
-        "twig/twig": "^3.23"
+        "twig/twig": "^3.23 || ^4.0"
     },
     "require-dev": {
         "mikey179/vfsstream": "^1.6.11",

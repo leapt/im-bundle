@@ -30,7 +30,7 @@ class Imresize extends AbstractTokenParser
         $body = $this->parser->subparse([$this, 'decideImresizeEnd'], true);
         $this->parser->getStream()->expect(Token::BLOCK_END_TYPE);
 
-        return new ImresizeNode($body, $lineno, $this->getTag());
+        return new ImresizeNode($body, $lineno);
     }
 
     public function decideImresizeEnd(Token $token): bool
