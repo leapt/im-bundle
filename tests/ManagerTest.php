@@ -12,6 +12,7 @@ use Leapt\ImBundle\Wrapper;
 use org\bovigo\vfs\vfsStream;
 use org\bovigo\vfs\vfsStreamDirectory;
 use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Component\AssetMapper\MappedAsset;
@@ -139,10 +140,9 @@ final class ManagerTest extends TestCase
     }
 
     #[Depends('testConstruct')]
+    #[DoesNotPerformAssertions]
     public function testCheckImage(Manager $manager): void
     {
-        $this->expectNotToPerformAssertions();
-
         $structure = [
             'app'    => [],
             'public' => [
